@@ -10,8 +10,9 @@ interface HomeProps {
   isMobile: boolean;
 }
 
-const HOME_LINKS: { name: Extract<Route, 'experience' | 'contact'>; label: string }[] = [
+const HOME_LINKS: { name: Extract<Route, 'experience' | 'writing' | 'contact'>; label: string }[] = [
   { name: 'experience', label: 'Experience' },
+  { name: 'writing', label: 'Writing' },
   { name: 'contact', label: 'Contact' },
 ];
 
@@ -228,23 +229,18 @@ export default function Home({ c, dark, isMobile }: HomeProps) {
             <span style={constructionLabelStyle(-4)}>Under Construction</span>
           </div>
 
-          <div style={{ ...constructionWrapStyle, ...dropInStyle(2) }}>
-            <span style={constructionWrapStyle}>
-              <span style={crossedOutTextStyle}>Writing</span>
-              {scribble('inkWriting', 'M3,10 Q50,1 97,3')}
-            </span>
-            <span style={constructionLabelStyle(3)}>Under Construction</span>
-          </div>
-
-          <a
-            href={`#/${HOME_LINKS[1].name}`}
-            onMouseEnter={() => setHovered(HOME_LINKS[1].name)}
-            onMouseLeave={() => setHovered(null)}
-            style={{ ...homeLinkCardStyle(HOME_LINKS[1].name), ...dropInStyle(3) }}
-          >
-            <span style={homeLinkArrowStyle(HOME_LINKS[1].name)}>→</span>
-            {HOME_LINKS[1].label}
-          </a>
+          {HOME_LINKS.slice(1).map((link, i) => (
+            <a
+              key={link.name}
+              href={`#/${link.name}`}
+              onMouseEnter={() => setHovered(link.name)}
+              onMouseLeave={() => setHovered(null)}
+              style={{ ...homeLinkCardStyle(link.name), ...dropInStyle(i + 2) }}
+            >
+              <span style={homeLinkArrowStyle(link.name)}>→</span>
+              {link.label}
+            </a>
+          ))}
         </div>
       </div>
     </div>

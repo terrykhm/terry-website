@@ -16,11 +16,11 @@ interface NavProps {
 
 type NavItem = { name: Exclude<Route, 'home'>; label: string; hidden?: boolean };
 
-// Projects and Writing are under construction, so they are hidden from the nav until they have content.
+// Projects is under construction, so it is hidden from the nav until it has content.
 const ALL_NAV_ITEMS: NavItem[] = [
   { name: 'experience', label: 'Experience' },
   { name: 'projects', label: 'Projects', hidden: true },
-  { name: 'writing', label: 'Writing', hidden: true },
+  { name: 'writing', label: 'Writing' },
   { name: 'contact', label: 'Contact' },
 ];
 
