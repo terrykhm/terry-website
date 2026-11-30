@@ -4,6 +4,7 @@ import Home from './components/Home';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Writing from './components/Writing';
+import Article from './components/Article';
 import Contact from './components/Contact';
 import { getColors, type Theme } from './theme';
 import { useDocumentTheme, useIsMobile, useRoute, useScrolled } from './hooks';
@@ -14,7 +15,7 @@ function App() {
 
   const isMobile = useIsMobile();
   const scrolled = useScrolled();
-  const route = useRoute();
+  const { route, articleSlug } = useRoute();
 
   const dark = theme === 'dark';
   const c = getColors(theme);
@@ -51,7 +52,12 @@ function App() {
         {route === 'home' && <Home c={c} dark={dark} isMobile={isMobile} />}
         {route === 'experience' && <Experience c={c} isMobile={isMobile} />}
         {route === 'projects' && <Projects c={c} isMobile={isMobile} />}
-        {route === 'writing' && <Writing c={c} isMobile={isMobile} />}
+        {route === 'writing' &&
+          (articleSlug ? (
+            <Article slug={articleSlug} c={c} dark={dark} isMobile={isMobile} />
+          ) : (
+            <Writing c={c} isMobile={isMobile} />
+          ))}
         {route === 'contact' && <Contact c={c} isMobile={isMobile} />}
       </div>
     </div>

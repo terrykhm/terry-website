@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { routeFromHash, type Route } from './routes';
+import { articleSlugFromHash, routeFromHash, type Route } from './routes';
 import { computePerf, type PerfMetrics } from './perf';
 import type { Theme } from './theme';
 
@@ -52,17 +52,19 @@ export function useDocumentTheme(theme: Theme, bg: string): void {
   }, [theme, bg]);
 }
 
-export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => routeFromHash());
+// Tracks the full hash (not just the route) so moving between #/writing and
+// #/writing/<slug> re-renders even though the route stays 'writing'.
+export function useRoute(): { route: Route; articleSlug: string | null } {
+  const [hash, setHash] = useState(() => window.location.hash);
 
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(routeFromHash());
+      setHash(window.location.hash);
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  return route;
+  return { route: routeFromHash(), articleSlug: hash ? articleSlugFromHash() : null };
 }

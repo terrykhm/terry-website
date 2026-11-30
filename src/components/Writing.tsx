@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Colors } from '../theme';
-import { writingPlaceholders } from '../data';
+import { articles } from '../writing';
 
 interface WritingProps {
   c: Colors;
@@ -34,18 +34,15 @@ export default function Writing({ c, isMobile }: WritingProps) {
     <div style={pageWrapStyle}>
       <div style={sectionInnerStyle}>
         <div style={pageTitleStyle}>Writing</div>
-        <p style={{ fontSize: 14, color: c.textFaint, margin: '0 0 28px', fontStyle: 'italic' }}>
-          Drop your posts, essays, or talks here — these are placeholders.
-        </p>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {writingPlaceholders.map((w, i) => (
-            <a key={i} href="#" style={writingRowStyle}>
+        <div style={{ display: 'flex', flexDirection: 'column', borderTop: `1px solid ${c.border}` }}>
+          {articles.map((a) => (
+            <a key={a.slug} href={`#/writing/${a.slug}`} style={writingRowStyle}>
               <div>
-                <div style={{ fontSize: 16.5, fontWeight: 700, color: c.text }}>{w.title}</div>
-                <div style={{ fontSize: 13.5, color: c.textMuted, marginTop: 6, lineHeight: 1.5 }}>{w.desc}</div>
+                <div style={{ fontSize: 16.5, fontWeight: 700, color: c.text }}>{a.title}</div>
+                <div style={{ fontSize: 13.5, color: c.textMuted, marginTop: 6, lineHeight: 1.5 }}>{a.desc}</div>
               </div>
               <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 12, color: c.textFaint, whiteSpace: 'nowrap' }}>
-                {w.date}
+                {a.date}
               </div>
             </a>
           ))}

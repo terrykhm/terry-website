@@ -21,12 +21,6 @@ export interface ProjectPlaceholder {
   imageLabel: string;
 }
 
-export interface WritingPlaceholder {
-  title: string;
-  desc: string;
-  date: string;
-}
-
 export const experiences: Experience[] = [
   {
     role: 'Software Engineer',
@@ -159,10 +153,4 @@ export const projectPlaceholders: ProjectPlaceholder[] = [
   { title: 'Project title', desc: 'One or two lines on the problem and your approach.', imageLabel: 'project screenshot' },
   { title: 'Project title', desc: 'One or two lines on the problem and your approach.', imageLabel: 'project screenshot' },
   { title: 'Project title', desc: 'One or two lines on the problem and your approach.', imageLabel: 'project screenshot' },
-];
-
-export const writingPlaceholders: WritingPlaceholder[] = [
-  { title: 'Post title', desc: 'One or two lines summarizing the post.', date: 'Mon YYYY' },
-  { title: 'Post title', desc: 'One or two lines summarizing the post.', date: 'Mon YYYY' },
-  { title: 'Post title', desc: 'One or two lines summarizing the post.', date: 'Mon YYYY' },
 ];
