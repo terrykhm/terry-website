@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GCal Widget</title>
+    <meta name="description" content="GCal Widget shows your Google Calendar events in native macOS desktop widgets." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/gcal-widget/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a class="brand mono" href="/">terrykim<span>.io</span></a>
+        <nav class="header-links">
+          <a href="/gcal-widget/" aria-current="page">GCal Widget</a>
+          <a href="/gcal-widget/privacy/">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="kicker mono">macOS app</div>
+      <h1>GCal Widget</h1>
+      <p class="lede">
+        GCal Widget puts your Google Calendar on your Mac desktop as native macOS widgets (Small, Medium and Large), with a
+        small menu bar app to set it up.
+      </p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Shows today’s and upcoming events from the Google calendars you choose.</li>
+        <li>Shows a month grid and a multi-day agenda in the Large widget.</li>
+        <li>Uses your Google calendar colors, and opens Google Calendar when you click an event or a day.</li>
+        <li>Lets you pick which calendars appear and how the widgets look (light/dark, 12/24-hour, week start).</li>
+      </ul>
+
+      <h2>How it uses your Google account</h2>
+      <p>
+        When you click <strong>Continue with Google</strong>, you sign in on Google’s own page and grant GCal Widget
+        <strong>read-only</strong> access to your calendars. The app uses that access only to fetch your calendar list
+        and events so it can display them in the widgets on your Mac. It never creates, changes or deletes events.
+      </p>
+      <p>
+        Your calendar data stays on your Mac. GCal Widget has no servers, no analytics and no ads, and it does not sell or
+        share your data. See the <a href="/gcal-widget/privacy/">Privacy Policy</a> for the details.
+      </p>
+
+      <h2>Support</h2>
+      <p>
+        GCal Widget is a personal project by Terry Kim. For help, questions or to report a problem, email
+        <a class="js-email" href="/#/contact">via the contact page</a>.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="/gcal-widget/privacy/">Privacy Policy</a>
+        <a class="btn js-email-btn" href="/#/contact">Contact support</a>
+      </div>
+    </main>
+
+    <footer class="mono">
+      <span>© 2026 Terry Kim</span>
+      <span><a href="/gcal-widget/privacy/">Privacy Policy</a></span>
+    </footer>
+
+    <script src="/gcal-widget/email.js"></script>
+  </body>
+</html>
